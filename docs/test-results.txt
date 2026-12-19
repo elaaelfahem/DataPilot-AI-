@@ -1,0 +1,52 @@
+DataPilot AI | Validation locale
+Python 3.13.17 | LangGraph 1.3.5 | Pandas 3.1.2 | Node 24.24.0
+
+=== Node / API ===
+Γ£ö sample data: expected shape, missing values and duplicate (59.29ms)
+Γ£ö quoted fields and semicolon separators (2.1482ms)
+Γ£ö quoted comma, multiline, UTF-8 BOM (0.4847ms)
+Γ£ö distribution, mean, median, standard deviation and Pearson (2.0604ms)
+Γ£ö categorical route only (0.8523ms)
+Γ£ö missing values pairwise and constant numeric column (0.2951ms)
+Γ£ö single observation and single-column CSV (0.1546ms)
+Γ£ö reject empty, malformed, duplicate header, invalid quotes, oversized (1.4641ms)
+Γ£ö server and API integration (87.5775ms)
+Γä╣ tests 9
+Γä╣ suites 0
+Γä╣ pass 9
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 414.72
+
+=== Python / LangGraph / API ===
+test_categorical_branch (test_agent.LangGraphAgentTests.test_categorical_branch) ... ok
+test_demo (test_agent.LangGraphAgentTests.test_demo) ... ok
+test_invalid (test_agent.LangGraphAgentTests.test_invalid) ... ok
+test_numeric_branch (test_agent.LangGraphAgentTests.test_numeric_branch) ... ok
+test_health_and_html (test_webapp.PythonWebAppTests.test_health_and_html) ... 127.0.0.1 - - [19/Dec/2026 18:46:32] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 18:46:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 18:46:32] "GET /sample.csv HTTP/1.1" 200 -
+ok
+test_invalid_requests (test_webapp.PythonWebAppTests.test_invalid_requests) ... 127.0.0.1 - - [19/Dec/2026 18:46:32] "POST /api/analyze HTTP/1.1" 400 -
+127.0.0.1 - - [19/Dec/2026 18:46:32] "POST /api/analyze HTTP/1.1" 422 -
+127.0.0.1 - - [19/Dec/2026 18:46:32] "POST /api/analyze HTTP/1.1" 422 -
+ok
+test_real_langgraph_api (test_webapp.PythonWebAppTests.test_real_langgraph_api) ... 127.0.0.1 - - [19/Dec/2026 18:46:32] "POST /api/analyze HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.685s
+
+OK
+
+=== Verification navigateur reelle ===
+PASS - Interface chargee avec moteur Python LangGraph, dataset sales_demo.csv.
+PASS - Disposition responsive puis desktop 1440x1050.
+PASS - Changement de distribution (Revenue), categorie (Channel), correlation (Revenue x Advertising).
+PASS - Import CSV categoriel : 4 lignes, 2 variables, 0 numerique, branche Analyse categorielle.
+PASS - CSV malforme : erreur lisible, nombre de champs different de l en-tete.
+PASS - Retour au jeu de donnees exemple et export JSON ; moteur python-langgraph, 32 lignes, 6 colonnes, 2 valeurs manquantes, 1 doublon, completude 98.96 %.
+Captures reelles : docs/dashboard.jpg et docs/categorical-dashboard.jpg.
+Le workflow CI Playwright est fourni mais n a pas encore ete execute par GitHub Actions.

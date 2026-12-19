@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DataPilot AI — Analyse exploratoire</title>
+  <style>:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#142b3d;background:#f1f5f8;--ink:#112b3a;--muted:#627988;--teal:#087d75;--line:#dbe5e8;--white:#fff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh}button,input,select{font:inherit}button,label[for=file],select{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible,label:focus-visible{outline:3px solid #67c8d5;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}[hidden]{display:none!important}.sidebar{position:fixed;inset:0 auto 0 0;width:224px;padding:36px 22px;background:#102f40;color:#d8e7eb;display:flex;flex-direction:column;gap:40px;z-index:2}.brand{display:flex;gap:12px;align-items:center}.logo{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#33c0ac;color:#102f40;font-size:32px;font-weight:900}.brand strong{font-size:20px;letter-spacing:-.65px;white-space:nowrap;color:#fff}.brand strong span{color:#6cdbcb}.brand small,.engine small{display:block;font-size:11px;color:#9db7c3;margin-top:4px}.sidebar nav{display:grid;gap:9px}.sidebar nav a{transition:.18s;text-decoration:none;color:#b5cbd3;padding:12px 13px;border-radius:8px;font-size:14px}.sidebar nav a:hover,.sidebar nav a.active{background:#1d4858;color:#fff}.sidebar nav a.active{border-left:3px solid #39c5af}.engine{display:flex;gap:10px;align-items:center;padding:14px 10px;border-top:1px solid #355161;margin-top:auto}.dot{height:9px;width:9px;border-radius:50%;background:#36d9af;box-shadow:0 0 0 4px #36d9af20;flex-shrink:0}.engine strong{font-size:13px}.sidebar-footer{font-size:11px;color:#8eaab8;line-height:1.65}.sidebar .sidebar-footer{margin-top:-28px}.sidebar-footer br{display:block}main{margin-left:224px;padding:36px clamp(20px,3.5vw,55px) 24px;max-width:1800px}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:26px}.eyebrow{font-size:11px!important;letter-spacing:2px;font-weight:800;color:var(--teal)!important;margin:0 0 8px!important}.top h1{font-size:clamp(28px,3.5vw,44px);letter-spacing:-1.7px;margin:0 0 8px;line-height:1.12}.top p{color:var(--muted);margin:0;font-size:14px}.button{border:0;display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:12px 17px;border-radius:9px;font-weight:650;font-size:13px;white-space:nowrap;transition:.18s;user-select:none}.button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(.95)}.primary{background:#087d75;color:white}.secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}.subtle{background:#eaf3f1;color:var(--teal)}.upload{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 5px 18px #142b3d05}.file-icon{background:#dff2ee;color:var(--teal);border-radius:10px;display:grid;place-items:center;height:48px;width:48px;font-size:12px;font-weight:800;flex-shrink:0}.file-meta{flex:1;min-width:0}.file-meta h2{margin:0 0 5px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.file-meta p{font-size:12px;color:var(--muted);margin:0}.status{margin:9px 3px 12px;color:#527475;font-size:12px;min-height:15px}.status.error{color:#a32036}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:24px 0 12px}.section-head h2{font-size:20px;letter-spacing:-.45px;margin:0}.source{font-size:12px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.metric,.card{border-radius:12px;border:1px solid var(--line);background:white;box-shadow:0 4px 12px #1c445006}.metric{padding:16px 18px}.metric span{font-size:12px;color:var(--muted);font-weight:600}.metric strong{font-size:31px;letter-spacing:-1.4px;line-height:1.1;display:block;margin:7px 0 5px}.metric small{font-size:11px;color:#72909a}.metric:last-child strong{color:var(--teal)}.workflow{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 18px;margin-top:15px}.workflow h3,.card h3{font-size:15px;margin:0 0 5px}.workflow p,.card p{color:var(--muted);font-size:12px;margin:0}.steps{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.step{font-size:11px;color:#086c62;background:#e8f5f1;border-radius:7px;padding:7px 10px;font-weight:650;white-space:nowrap}.step:not(:last-child)::after{content:'  →';color:#70a79e}.visual-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chart{padding:17px;min-width:0;min-height:250px}.card-head{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;margin-bottom:16px}.card-head select{background:#f4f8fa;border:1px solid #dce8eb;padding:7px 9px;font-size:12px;border-radius:7px;color:var(--ink);max-width:46%;min-width:0}.bars{display:flex;align-items:flex-end;gap:8px;height:176px;padding:14px 0 22px;border-bottom:1px solid var(--line);position:relative}.bar-slot{flex:1;min-width:0;position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.bar-slot .bar{width:76%;max-width:46px;background:linear-gradient(180deg,#1ca99b,#096e6a);border-radius:5px 5px 0 0;min-height:0;position:relative}.bar-slot .bar-val{font-size:11px;font-weight:650;position:absolute;top:-19px;width:100%;text-align:center;color:#22515a}.bar-slot .bar-label{position:absolute;bottom:-20px;font-size:9px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}.h-bars{display:grid;gap:12px;padding:2px 0 0;max-height:205px;overflow:auto}.h-row{display:grid;grid-template-columns:minmax(60px,105px) 1fr 35px;gap:10px;align-items:center;font-size:12px;color:#48616c}.h-label{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.h-track{height:12px;background:#edf2f5;border-radius:5px}.h-fill{height:100%;background:#369e91;border-radius:5px}.h-value{text-align:right;font-weight:700}.quality-bars .h-fill{background:#6994b7}.quality-bars .h-row{grid-template-columns:minmax(60px,112px) 1fr 46px}.empty{padding:30px 4px!important;text-align:center;color:var(--muted)!important;font-size:13px!important}.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.insight{background:#fff;border:1px solid var(--line);border-left:3px solid #33a995;border-radius:10px;padding:16px}.insight h3{font-size:14px;margin:0 0 7px}.insight p{font-size:13px;line-height:1.55;color:var(--muted);margin:0}.table-wrap{overflow:auto}.table-wrap table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:12px}.table-wrap th{background:#eaf1f5;color:#436271;text-align:left;padding:11px 14px;font-weight:650}.table-wrap td{padding:11px 14px;border-top:1px solid #e9eff2}.table-wrap tr:nth-child(even){background:#fbfcfd}canvas{display:block;width:100%;height:auto;max-height:190px}footer{font-size:11px;color:#78909a;text-align:center;margin-top:30px;line-height:1.6}section[id]{scroll-margin-top:12px}@media(max-width:1020px){.sidebar{width:190px;padding:28px 16px}.brand strong{font-size:17px}.logo{width:36px;height:36px}main{margin-left:190px;padding:25px 20px}.workflow{align-items:flex-start;flex-direction:column}.steps{justify-content:flex-start}.insights{grid-template-columns:1fr 1fr}}@media(max-width:780px){.sidebar{position:static;width:auto;display:block;padding:16px 20px}.sidebar nav{display:flex;flex-wrap:wrap;margin-top:12px;gap:5px}.sidebar nav a{font-size:12px;padding:7px 9px}.engine{margin:8px 0 0;padding:8px 0 0}.sidebar-footer{display:none}main{margin:0;padding:20px 14px}.header{flex-wrap:wrap}.upload{flex-wrap:wrap}.file-meta{flex-basis:70%}.visual-grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.insights{grid-template-columns:1fr}.source{font-size:10px}.top{flex-direction:column}.button{font-size:12px}}
+</style>
+  <script type="module">
+// Offline demo engine. No external AI or network requests are required.
+const missing = v => v == null || /^(?:\s*|na|n\/a|null|nan)$/i.test(String(v).trim());
+const num = v => !missing(v) && /^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i.test(String(v).trim()) && Number.isFinite(Number(v));
+const round = (v, d=2) => Number(v.toFixed(d));
+const mean = a => a.reduce((s,x)=>s+x,0)/a.length;
+const quantile = (a,p) => { const s=[...a].sort((x,y)=>x-y), i=(s.length-1)*p, l=Math.floor(i); return s[l]+(s[Math.min(l+1,s.length-1)]-s[l])*(i-l); };
+
+function splitCSV(input, delimiter) {
+  const records=[]; let row=[], field='', quoted=false, closed=false;
+  const endCell=()=>{row.push(field.trim());field='';closed=false;};
+  const endRow=()=>{endCell(); if(row.some(v=>v!=='')) records.push(row);row=[];};
+  for(let i=0;i<input.length;i++){
+    const ch=input[i];
+    if(quoted){if(ch==='"'){if(input[i+1]==='"'){field+='"';i++;}else{quoted=false;closed=true;}}else field+=ch;continue;}
+    if(ch==='"' && field.trim()==='' && !closed){field='';quoted=true;continue;}
+    if(ch===delimiter){endCell();continue;}
+    if(ch==='\r'||ch==='\n'){if(ch==='\r'&&input[i+1]==='\n')i++;endRow();continue;}
+    if(closed && !/\s/.test(ch))throw new Error('CSV invalide : caractères après un champ cité.');
+    field+=ch;
+  }
+  if(quoted)throw new Error('CSV invalide : guillemet non fermé.');
+  if(row.length||field.length||closed)endRow();
+  return records;
+}
+
+function parseCSV(raw) {
+  if(typeof raw!=='string'||!raw.trim())throw new Error('Le fichier CSV est vide.');
+  if(new TextEncoder().encode(raw).length>2_000_000)throw new Error('Taille maximale : 2 Mo.');
+  raw=raw.replace(/^\uFEFF/,'');
+  const candidates=[',',';','\t'].flatMap(d=>{try{return [{d,records:splitCSV(raw,d)}];}catch{return [];}});
+  if(!candidates.length)throw new Error('CSV invalide : vérifiez les guillemets et le séparateur.');
+  // Prefer a delimiter with the widest header and consistent row sizes.
+  candidates.sort((a,b)=>{
+    const score=x=>{const n=x.records[0]?.length||0; return n>1 ? n*100 + x.records.filter(r=>r.length===n).length/Math.max(1,x.records.length) : 0;};
+    return score(b)-score(a);
+  });
+  const records=candidates[0].records;
+  if(records.length<2)throw new Error('Le CSV doit contenir un en-tête et au moins une ligne.');
+  const [header,...rows]=records;
+  if(header.length>80||rows.length>25000)throw new Error('Limite : 80 colonnes et 25 000 lignes.');
+  if(header.some(v=>!v)||new Set(header).size!==header.length)throw new Error('Les noms de colonnes doivent être non vides et uniques.');
+  if(rows.some(r=>r.length!==header.length))throw new Error('Certaines lignes ont un nombre de champs différent de l’en-tête.');
+  return {header,rows,delimiter:candidates[0].d};
+}
+
+function profile({header,rows}) {
+  let totalMissing=0;
+  const columns=header.map((name,i)=>{
+    const values=rows.map(row=>row[i]), valid=values.filter(v=>!missing(v));
+    const absent=values.length-valid.length;totalMissing+=absent;
+    const numeric=valid.length>0&&valid.every(num);
+    return {name,type:numeric?'numeric':'categorical',missing:absent,unique:new Set(valid).size,values:numeric?valid.map(Number):valid};
+  });
+  const duplicates=rows.length-new Set(rows.map(r=>JSON.stringify(r))).size;
+  return {columns,totalMissing,duplicates,quality:round(100*(1-totalMissing/(rows.length*header.length)))};
+}
+
+function pearson(pairs){
+  if(pairs.length<3)return null;
+  const x=pairs.map(p=>p[0]),y=pairs.map(p=>p[1]),mx=mean(x),my=mean(y);
+  const dx=x.map(v=>v-mx),dy=y.map(v=>v-my);
+  const den=Math.sqrt(dx.reduce((s,v)=>s+v*v,0)*dy.reduce((s,v)=>s+v*v,0));
+  return den?round(dx.reduce((s,v,i)=>s+v*dy[i],0)/den,3):null;
+}
+
+function analyzeCSV(raw, filename='dataset.csv') {
+  const data=parseCSV(raw), p=profile(data), {header,rows}=data;
+  const numeric=p.columns.filter(c=>c.type==='numeric');
+  const categorical=p.columns.filter(c=>c.type==='categorical');
+  const statistics=numeric.map(c=>{
+    const a=c.values,q1=quantile(a,.25),q3=quantile(a,.75),iqr=q3-q1,m=mean(a);
+    return {name:c.name,count:a.length,mean:round(m),median:round(quantile(a,.5)),min:Math.min(...a),max:Math.max(...a),std:a.length>1?round(Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1))):0,outliers:a.filter(v=>v<q1-1.5*iqr||v>q3+1.5*iqr).length};
+  });
+  const categoryStats=categorical.map(c=>{
+    const counts=new Map();for(const v of c.values)counts.set(v,(counts.get(v)||0)+1);
+    return {name:c.name,counts:[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,10).map(([label,value])=>({label,value}))};
+  });
+  const correlations=[];
+  for(let i=0;i<numeric.length;i++)for(let j=i+1;j<numeric.length;j++){
+    const a=header.indexOf(numeric[i].name),b=header.indexOf(numeric[j].name);
+    const pairs=rows.filter(r=>num(r[a])&&num(r[b])).map(r=>[Number(r[a]),Number(r[b])]);
+    const r=pearson(pairs);if(r!==null)correlations.push({x:numeric[i].name,y:numeric[j].name,r,n:pairs.length,points:pairs.slice(0,300)});
+  }
+  correlations.sort((a,b)=>Math.abs(b.r)-Math.abs(a.r));
+  const distributions=numeric.map(c=>{
+    const min=Math.min(...c.values),max=Math.max(...c.values),size=max===min?1:(max-min)/8;
+    const bins=Array.from({length:max===min?1:8},(_,i)=>({label:max===min?String(min):`${round(min+i*size,1)}–${round(min+(i+1)*size,1)}`,value:0}));
+    for(const v of c.values)bins[Math.min(bins.length-1,Math.floor((v-min)/size))].value++;
+    return {name:c.name,bins};
+  });
+  const insights=[{title:'Qualité des données',text:p.totalMissing?`${p.totalMissing} cellule(s) manquante(s). Vérifiez les colonnes concernées avant toute modélisation.`:'Aucune valeur manquante détectée.'},
+    {title:'Doublons',text:p.duplicates?`${p.duplicates} ligne(s) identique(s) supplémentaire(s). Vérifiez leur légitimité avant suppression.`:'Aucune ligne dupliquée détectée.'}];
+  if(statistics.length){const s=[...statistics].sort((a,b)=>b.outliers-a.outliers)[0];insights.push({title:'Valeurs atypiques',text:s.outliers?`${s.name} présente ${s.outliers} valeur(s) atypique(s) selon la règle IQR (1,5 × IQR).`:'Aucune valeur atypique détectée selon la règle IQR.'});}
+  if(correlations.length){const c=correlations[0];insights.push({title:'Relation statistique',text:`La relation linéaire la plus marquée : ${c.x} / ${c.y} (r = ${c.r}, n = ${c.n}). Une corrélation ne prouve pas une causalité.`});}
+  if(categoryStats[0]?.counts[0]){const c=categoryStats[0];insights.push({title:'Catégorie dominante',text:`${c.counts[0].label} apparaît ${c.counts[0].value} fois dans ${c.name} (valeurs non manquantes).`});}
+  if(!numeric.length)insights.push({title:'Analyse catégorielle',text:'Aucune colonne numérique : le parcours privilégie la fréquence des catégories et la qualité.'});
+  return {filename,engine:'node-offline',summary:{rows:rows.length,columns:header.length,numeric:numeric.length,missing:p.totalMissing,duplicates:p.duplicates,quality:p.quality},columns:p.columns.map(({values,...c})=>c),statistics,categoryStats,distributions,correlations:correlations.slice(0,12),insights,preview:{header,rows:rows.slice(0,8)},workflow:['Ingestion','Profilage',numeric.length?'Analyse numérique':'Analyse catégorielle',correlations.length?'Corrélations':'Visualisation','Rapport']};
+}
+
+
+const localCSV="Region,Channel,Units,Revenue,Advertising,CustomerRating\nNorth,Online,18,2520,320,4.5\nSouth,Retail,12,1680,210,4.0\nEast,Online,22,3190,410,4.8\nWest,Partner,9,1260,160,3.7\nNorth,Retail,15,2160,260,4.2\nSouth,Online,20,2950,370,4.7\nEast,Partner,11,1540,190,3.8\nWest,Online,24,3480,450,4.9\nNorth,Online,16,2320,310,4.3\nSouth,Retail,13,1820,230,4.1\nEast,Retail,19,2730,340,4.6\nWest,Partner,10,1400,180,3.9\nNorth,Online,25,3650,460,4.9\nSouth,Partner,8,1120,130,3.6\nEast,Online,21,3070,390,4.7\nWest,Retail,14,1990,245,4.2\nNorth,Partner,17,2410,300,4.4\nSouth,Online,23,3300,430,4.8\nEast,Retail,12,1740,,4.0\nWest,Online,30,4400,560,4.9\nNorth,Retail,14,2010,250,4.1\nSouth,Partner,11,1590,195,3.8\nEast,Online,28,4100,520,4.9\nWest,Retail,16,2290,280,4.3\nNorth,Online,20,2900,365,4.6\nSouth,Online,20,2950,370,4.7\nEast,Partner,10,1380,175,\nWest,Online,58,8600,1250,4.9\nNorth,Retail,18,2590,315,4.5\nSouth,Retail,15,2160,255,4.2\nEast,Online,26,3800,490,4.8\nWest,Partner,13,1860,220,4.0\n";
+async function fetch(url,options){if(url==='/sample.csv')return new Response(localCSV);try{const payload=JSON.parse(options.body);const result=analyzeCSV(payload.csv,payload.filename);return new Response(JSON.stringify(result),{status:200});}catch(e){return new Response(JSON.stringify({error:e.message}),{status:422});}}
+
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
+const nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:3});
+const format=n=>typeof n==='number'?nf.format(n):String(n??'');
+let current=null;
+const status=(msg,error=false)=>{$('status').textContent=msg;$('status').classList.toggle('error',error);};
+function select(id,items,formatter){const select=$(id);select.replaceChildren(...items.map((item,index)=>{const o=el('option',null,formatter(item));o.value=index;return o;}));select.disabled=!items.length;}
+function renderBars(container,items){container.replaceChildren();if(!items.length){container.append(el('p','empty','Aucune colonne adaptée.'));return;}
+  const max=Math.max(1,...items.map(i=>i.value));for(const item of items){const slot=el('div','bar-slot'),bar=el('div','bar');bar.style.height=`${item.value/max*100}%`;bar.title=`${item.label} : ${item.value}`;bar.append(el('span','bar-val',format(item.value)));slot.append(bar,el('span','bar-label',item.label));container.append(slot);}}
+function renderHorizontal(container,items,maxValue=null,percent=false){container.replaceChildren();if(!items.length){container.append(el('p','empty','Aucune colonne adaptée.'));return;}
+  const max=maxValue||Math.max(1,...items.map(i=>i.value));for(const item of items){const row=el('div','h-row'),label=el('span','h-label',item.label),track=el('div','h-track'),fill=el('div','h-fill');label.title=item.label;fill.style.width=`${item.value/max*100}%`;track.append(fill);row.append(label,track,el('span','h-value',format(item.value)+(percent?' %':'')));container.append(row);}}
+function drawScatter(){const c=current.correlations[Number($('corr-select').value)],canvas=$('scatter'),empty=$('corr-empty');if(!c){canvas.hidden=true;empty.hidden=false;empty.textContent='Au moins deux variables numériques non constantes et trois observations complètes sont nécessaires.';$('corr-detail').textContent='Aucune corrélation calculable';return;}
+  canvas.hidden=false;empty.hidden=true;$('corr-detail').textContent=`Pearson r = ${format(c.r)} · ${c.n} observations`;
+  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,p=43;ctx.clearRect(0,0,w,h);const xs=c.points.map(x=>x[0]),ys=c.points.map(x=>x[1]);const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);const sx=v=>p+(v-minX)/(maxX-minX||1)*(w-p-16),sy=v=>h-p-(v-minY)/(maxY-minY||1)*(h-p-16);
+  ctx.font='12px Segoe UI,Arial';ctx.strokeStyle='#dce6ea';ctx.fillStyle='#64808e';for(let i=0;i<=4;i++){const target=sy(minY+(maxY-minY)*i/4);ctx.beginPath();ctx.moveTo(p,target);ctx.lineTo(w-16,target);ctx.stroke();ctx.textAlign='right';ctx.fillText(format(minY+(maxY-minY)*i/4),p-6,target+4);}ctx.beginPath();ctx.moveTo(p,16);ctx.lineTo(p,h-p);ctx.lineTo(w-16,h-p);ctx.stroke();for(let i=0;i<=4;i++){ctx.textAlign='center';ctx.fillText(format(minX+(maxX-minX)*i/4),p+(w-p-16)*i/4,h-p+15);}ctx.fillStyle='#167d79b5';for(const [x,y] of c.points){ctx.beginPath();ctx.arc(sx(x),sy(y),4,0,Math.PI*2);ctx.fill();}ctx.fillStyle='#395a68';ctx.textAlign='center';ctx.fillText(c.x,(w+p)/2,h-5);ctx.save();ctx.translate(12,h/2);ctx.rotate(-Math.PI/2);ctx.fillText(c.y,0,0);ctx.restore();}
+function makeTable(id,headers,rows){const container=$(id);container.replaceChildren();if(!rows.length){container.append(el('p','empty','Aucune statistique numérique disponible.'));return;}const table=el('table'),thead=el('thead'),head=el('tr');for(const title of headers)head.append(el('th',null,title));thead.append(head);const tbody=el('tbody');for(const row of rows){const tr=el('tr');for(const value of row)tr.append(el('td',null,format(value)));tbody.append(tr);}table.append(thead,tbody);container.append(table);}
+function render(data){current=data;$('result').hidden=false;$('download').disabled=false;$('filename').textContent=data.filename;$('file-detail').textContent=`${format(data.summary.rows)} lignes · ${data.summary.columns} colonnes · Analyse terminée`;
+  $('engine-name').textContent=data.engine==='python-langgraph'?'Python · LangGraph':'Node · Démo locale';$('engine-detail').textContent=data.engine==='python-langgraph'?'Moteur Pandas actif':'Moteur analytique hors ligne';const s=data.summary;$('metrics').replaceChildren(...[['Observations',s.rows,`${s.duplicates} doublon(s)`],['Variables',s.columns,`${s.numeric} numérique(s)`],['Valeurs manquantes',s.missing,'Cellules non renseignées'],['Complétude',`${format(s.quality)} %`,'Cellules renseignées']].map(([label,value,note])=>{const card=el('article','metric');card.append(el('span',null,label),el('strong',null,format(value)),el('small',null,note));return card;}));
+  $('steps').replaceChildren(...data.workflow.map(step=>el('span','step',`✓ ${step}`)));
+  select('dist-select',data.distributions,x=>x.name);select('cat-select',data.categoryStats,x=>x.name);select('corr-select',data.correlations,x=>`${x.x} × ${x.y}`);
+  updateDistribution();updateCategories();drawScatter();renderHorizontal($('quality'),data.columns.map(c=>({label:c.name,value:Math.round((s.rows-c.missing)/s.rows*100)})),100,true);
+  $('insight-list').replaceChildren(...data.insights.map(i=>{const a=el('article','insight');a.append(el('h3',null,i.title),el('p',null,i.text));return a;}));
+  makeTable('stats',['Variable','N','Moyenne','Médiane','Min','Max','Écart-type','Atypiques'],data.statistics.map(x=>[x.name,x.count,x.mean,x.median,x.min,x.max,x.std,x.outliers]));makeTable('preview',data.preview.header,data.preview.rows);
+}
+function updateDistribution(){renderBars($('distribution'),current.distributions[Number($('dist-select').value)]?.bins||[]);}
+function updateCategories(){renderHorizontal($('categories'),current.categoryStats[Number($('cat-select').value)]?.counts||[]);}
+let generation=0;
+async function analyze(csv,filename){const token=++generation;status('Analyse en cours…');$('download').disabled=true;try{const res=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({csv,filename})}),data=await res.json();if(token!==generation)return;if(!res.ok)throw new Error(data.error||'Erreur d’analyse');render(data);status('✓ Analyse terminée — résultats prêts.');}catch(e){if(token!==generation)return;status(e.message,true);$('download').disabled=!current;}}
+async function demo(){try{const res=await fetch('/sample.csv');if(!res.ok)throw Error('Exemple introuvable');await analyze(await res.text(),'sales_demo.csv');}catch(e){status(e.message,true);}}
+$('dist-select').addEventListener('change',updateDistribution);$('cat-select').addEventListener('change',updateCategories);$('corr-select').addEventListener('change',drawScatter);$('demo').addEventListener('click',demo);
+$('file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;if(file.size>2_000_000){status('Fichier trop volumineux (maximum 2 Mo).',true);e.target.value='';return;}try{await analyze(await file.text(),file.name);}catch(err){status(err.message,true);}e.target.value='';});
+$('download').addEventListener('click',()=>{if(!current)return;const url=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download='datapilot-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');}));demo();
+
+</script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo" aria-hidden="true">◈</span><div><strong>DataPilot<span> AI</span></strong><small>Assistant d'analyse</small></div></div>
+    <nav aria-label="Navigation"><a class="active" href="#overview">Aperçu</a><a href="#visualizations">Visualisations</a><a href="#insights">Interprétation</a><a href="#dataset">Données & statistiques</a></nav>
+    <div class="engine"><span class="dot"></span><div><strong id="engine-name">Connexion…</strong><small id="engine-detail">Moteur analytique local</small></div></div>
+    <div class="sidebar-footer">IA avancée · ENSTAB<br>Projet individuel / Projet 8</div>
+  </aside>
+  <main>
+    <header class="top"><div><p class="eyebrow">ESPACE D'ANALYSE</p><h1>Explorez vos données.</h1><p>De votre fichier CSV aux indicateurs, graphiques et conclusions statistiques.</p></div><button id="download" class="button secondary" disabled>↓ Rapport JSON</button></header>
+    <section class="upload" aria-label="Importer un dataset">
+      <div class="file-icon" aria-hidden="true">CSV</div><div class="file-meta"><h2 id="filename">Sélectionnez un fichier CSV</h2><p id="file-detail">CSV virgule, point-virgule ou tabulation · 2 Mo max.</p></div>
+      <button id="demo" class="button subtle">Données d'exemple</button><label class="button primary" for="file">↑ Importer un CSV</label><input type="file" id="file" accept=".csv,text/csv,text/tab-separated-values" hidden>
+    </section>
+    <p class="status" id="status" role="status" aria-live="polite">Chargement de l'exemple…</p>
+    <div id="result" hidden>
+      <section id="overview"><div class="section-head"><h2>Vue d'ensemble</h2><span class="source">Statistiques calculées sur le fichier</span></div><div id="metrics" class="metrics"></div></section>
+      <section class="workflow card"><div><h3>Parcours de l'agent</h3><p>Étapes exécutées en fonction du profil du fichier.</p></div><div class="steps" id="steps"></div></section>
+      <section id="visualizations"><div class="section-head"><h2>Visualisations</h2><span class="source">Sélectionnez les colonnes à explorer</span></div><div class="visual-grid">
+        <article class="card chart"><div class="card-head"><div><h3>Distribution</h3><p>Fréquence par intervalle numérique</p></div><select id="dist-select" aria-label="Colonne de distribution"></select></div><div id="distribution" class="bars"></div></article>
+        <article class="card chart"><div class="card-head"><div><h3>Catégories</h3><p>Top 10 des valeurs les plus fréquentes</p></div><select id="cat-select" aria-label="Colonne de catégorie"></select></div><div id="categories" class="h-bars"></div></article>
+        <article class="card chart"><div class="card-head"><div><h3>Corrélation</h3><p id="corr-detail">Relation entre deux colonnes numériques</p></div><select id="corr-select" aria-label="Paire de colonnes"></select></div><canvas id="scatter" width="560" height="238" role="img" aria-label="Nuage de points"></canvas><p id="corr-empty" class="empty" hidden></p></article>
+        <article class="card chart"><div class="card-head"><div><h3>Qualité des colonnes</h3><p>Cellules renseignées par variable</p></div></div><div id="quality" class="h-bars quality-bars"></div></article>
+      </div></section>
+      <section id="insights"><div class="section-head"><h2>Interprétation de l'agent</h2><span class="source">Conclusions fondées sur les calculs</span></div><div class="insights" id="insight-list"></div></section>
+      <section id="dataset"><div class="section-head"><h2>Statistiques descriptives</h2></div><div class="card table-wrap" id="stats"></div><div class="section-head"><h2>Aperçu du dataset</h2><span class="source">8 premières lignes</span></div><div class="card table-wrap" id="preview"></div></section>
+    </div>
+    <footer>DataPilot AI · Projet IA avancée · Elaa Elfahem · Les analyses sont descriptives, non prédictives.</footer>
+  </main>
+</body>
+</html>

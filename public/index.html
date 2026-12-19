@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DataPilot AI — Analyse exploratoire</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo" aria-hidden="true">◈</span><div><strong>DataPilot<span> AI</span></strong><small>Assistant d'analyse</small></div></div>
+    <nav aria-label="Navigation"><a class="active" href="#overview">Aperçu</a><a href="#visualizations">Visualisations</a><a href="#insights">Interprétation</a><a href="#dataset">Données & statistiques</a></nav>
+    <div class="engine"><span class="dot"></span><div><strong id="engine-name">Connexion…</strong><small id="engine-detail">Moteur analytique local</small></div></div>
+    <div class="sidebar-footer">IA avancée · ENSTAB<br>Projet individuel / Projet 8</div>
+  </aside>
+  <main>
+    <header class="top"><div><p class="eyebrow">ESPACE D'ANALYSE</p><h1>Explorez vos données.</h1><p>De votre fichier CSV aux indicateurs, graphiques et conclusions statistiques.</p></div><button id="download" class="button secondary" disabled>↓ Rapport JSON</button></header>
+    <section class="upload" aria-label="Importer un dataset">
+      <div class="file-icon" aria-hidden="true">CSV</div><div class="file-meta"><h2 id="filename">Sélectionnez un fichier CSV</h2><p id="file-detail">CSV virgule, point-virgule ou tabulation · 2 Mo max.</p></div>
+      <button id="demo" class="button subtle">Données d'exemple</button><label class="button primary" for="file">↑ Importer un CSV</label><input type="file" id="file" accept=".csv,text/csv,text/tab-separated-values" hidden>
+    </section>
+    <p class="status" id="status" role="status" aria-live="polite">Chargement de l'exemple…</p>
+    <div id="result" hidden>
+      <section id="overview"><div class="section-head"><h2>Vue d'ensemble</h2><span class="source">Statistiques calculées sur le fichier</span></div><div id="metrics" class="metrics"></div></section>
+      <section class="workflow card"><div><h3>Parcours de l'agent</h3><p>Étapes exécutées en fonction du profil du fichier.</p></div><div class="steps" id="steps"></div></section>
+      <section id="visualizations"><div class="section-head"><h2>Visualisations</h2><span class="source">Sélectionnez les colonnes à explorer</span></div><div class="visual-grid">
+        <article class="card chart"><div class="card-head"><div><h3>Distribution</h3><p>Fréquence par intervalle numérique</p></div><select id="dist-select" aria-label="Colonne de distribution"></select></div><div id="distribution" class="bars"></div></article>
+        <article class="card chart"><div class="card-head"><div><h3>Catégories</h3><p>Top 10 des valeurs les plus fréquentes</p></div><select id="cat-select" aria-label="Colonne de catégorie"></select></div><div id="categories" class="h-bars"></div></article>
+        <article class="card chart"><div class="card-head"><div><h3>Corrélation</h3><p id="corr-detail">Relation entre deux colonnes numériques</p></div><select id="corr-select" aria-label="Paire de colonnes"></select></div><canvas id="scatter" width="560" height="238" role="img" aria-label="Nuage de points"></canvas><p id="corr-empty" class="empty" hidden></p></article>
+        <article class="card chart"><div class="card-head"><div><h3>Qualité des colonnes</h3><p>Cellules renseignées par variable</p></div></div><div id="quality" class="h-bars quality-bars"></div></article>
+      </div></section>
+      <section id="insights"><div class="section-head"><h2>Interprétation de l'agent</h2><span class="source">Conclusions fondées sur les calculs</span></div><div class="insights" id="insight-list"></div></section>
+      <section id="dataset"><div class="section-head"><h2>Statistiques descriptives</h2></div><div class="card table-wrap" id="stats"></div><div class="section-head"><h2>Aperçu du dataset</h2><span class="source">8 premières lignes</span></div><div class="card table-wrap" id="preview"></div></section>
+    </div>
+    <footer>DataPilot AI · Projet IA avancée · Elaa Elfahem · Les analyses sont descriptives, non prédictives.</footer>
+  </main>
+</body>
+</html>

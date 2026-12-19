@@ -1,0 +1,33 @@
+name: DataPilot validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Test Node/API demo
+        run: npm test
+      - name: Install Pandas and LangGraph
+        run: python -m pip install -r requirements.txt
+      - name: Test LangGraph engine
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Install browser automation
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Browser E2E and screenshot with LangGraph
+        env:
+          DATAPILOT_ENGINE: python
+        run: npm run capture
+      - uses: actions/upload-artifact@v4
+        with:
+          name: datapilot-dashboard
+          path: docs/dashboard.png
